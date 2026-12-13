@@ -68,6 +68,14 @@ namespace liste_2026_39b
                             }
                         }
                         break;
+                    case 9:
+                        if (novi != null)
+                        {
+                            Console.WriteLine("Koji je pocetni cvor?");
+                            int poc = Convert.ToInt32(Console.ReadLine());
+                            Console.WriteLine(novi.Dajkstra(poc));
+                        }
+                        break;
                     case 10:
                         if (novi != null)
                         {
