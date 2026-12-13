@@ -218,6 +218,61 @@ namespace liste_2026_39b
             }
             return null;
         }
+
+        public string Dajkstra(int poc)
+        {
+            string rez = "";
+            int n = cvor.Length;
+            int[] T = new int[n];
+            bool[] posecen = new bool[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                T[i] = int.MaxValue;
+                posecen[i] = false;
+            }
+            T[poc] = 0;
+
+            for (int i = 0; i < n - 1; i++)
+            {
+                int min = int.MaxValue;
+                int u = -1;
+
+                for (int j = 0; j < n; j++)
+                {
+                    if (!posecen[j] && T[j] <= min)
+                    {
+                        min = T[j];
+                        u = j;
+                    }
+                }
+
+                if (u == -1) break;
+
+                posecen[u] = true;
+
+                foreach (grana g in lista[u])
+                {
+                    int v = g.kraj;
+                    int tezina = g.tezina;
+
+                    if (!posecen[v] && T[u] != int.MaxValue && T[u] + tezina < T[v])
+                    {
+                        T[v] = T[u] + tezina;
+                    }
+                }
+            }
+
+            for (int i = 0; i < n; i++)
+            {
+                if (T[i] == int.MaxValue)
+                    rez += $"Cvor {i} {cvor[i]} Tezina Nedostupan\n";
+                else
+                    rez += $"Cvor {i} {cvor[i]} Tezina {T[i]}\n";
+            }
+
+            return rez;
+        }
     }
 }
   
