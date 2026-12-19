@@ -273,6 +273,61 @@ namespace liste_2026_39b
 
             return rez;
         }
+
+        public string Prim()
+        {
+            string rez = "";
+            int n = cvor.Length;
+            int[] kljuc = new int[n];
+            int[] roditelj = new int[n];
+            bool[] uMST = new bool[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                kljuc[i] = int.MaxValue;
+                uMST[i] = false;
+                roditelj[i] = -1;
+            }
+            kljuc[0] = 0;
+
+            for (int i = 0; i < n - 1; i++)
+            {
+                int min = int.MaxValue;
+                int u = -1;
+                for (int j = 0; j < n; j++)
+                {
+                    if (!uMST[j] && kljuc[j] < min)
+                    {
+                        min = kljuc[j];
+                        u = j;
+                    }
+                }
+
+                if (u == -1) break;
+
+                uMST[u] = true;
+                foreach (grana g in lista[u])
+                {
+                    int v = g.kraj;
+                    int tezina = g.tezina;
+
+                    if (!uMST[v] && tezina < kljuc[v])
+                    {
+                        roditelj[v] = u;
+                        kljuc[v] = tezina;
+                    }
+                }
+            }
+            for (int i = 1; i < n; i++)
+            {
+                if (roditelj[i] != -1)
+                {
+                    rez += $"Grana {roditelj[i]} - {i} Tezina {kljuc[i]}\n";
+                }
+            }
+
+            return rez;
+        }
     }
 }
   
